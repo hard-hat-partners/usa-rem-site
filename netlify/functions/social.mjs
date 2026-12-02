@@ -2,7 +2,7 @@
 // Apps Script that saves it to Drive and logs it. No secrets live in this file.
 // Set in Netlify > Project configuration > Environment variables:
 //   SOCIAL_SCRIPT_URL  the Apps Script web app URL (ends in /exec)
-//   SOCIAL_SCRIPT_KEY  the shared key, same value as the script's KEY property
+//   SOCIAL_SCRIPT_KEY  optional shared key, same value as the script's KEY property
 export const config = { path: "/api/social" };
 
 const ACTIONS = new Set(["check", "start", "file", "finish"]);
@@ -28,7 +28,7 @@ export default async (req, context) => {
 
   const url = process.env.SOCIAL_SCRIPT_URL;
   const key = process.env.SOCIAL_SCRIPT_KEY;
-  if (!url || !key) {
+  if (!url) {
     const where = context?.deploy?.context || process.env.CONTEXT || "production";
     if (where === "production") return json({ ok: false, error: "not_configured" }, 503);
     const raw = await req.text();
@@ -51,7 +51,7 @@ export default async (req, context) => {
     const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...body, client, code, key }),
+      body: JSON.stringify({ ...body, client, code, key: key || "" }),
       redirect: "follow",
     });
     const text = await res.text();
