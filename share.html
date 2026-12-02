@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="usarem">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Share with our team | USA-REM</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/brand.css">
+<style>
+  body{min-height:100vh;display:flex;flex-direction:column}
+  header{background:#fff;border-bottom:1px solid var(--concrete-line)}
+  .bar{max-width:760px;margin:0 auto;padding:0 clamp(16px,4vw,32px);height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .bar img{height:30px;width:auto;display:block}
+  .who{font-size:14px;font-weight:700;color:var(--concrete);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  main{flex:1;max-width:760px;width:100%;margin:0 auto;padding:clamp(22px,5vw,48px) clamp(16px,4vw,32px) 64px}
+  .eyebrow{font-family:var(--f-sub);letter-spacing:var(--sub-track);font-size:20px;color:var(--brand);text-transform:uppercase}
+  h1{margin:6px 0 10px;font-family:var(--f-head);font-weight:800;font-size:clamp(28px,4.4vw,42px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+  .lede{margin:0 0 22px;font-size:17px;line-height:1.6;color:#45423E}
+  .card{background:#fff;border:1px solid var(--concrete-line);border-radius:8px;padding:clamp(18px,3vw,32px);box-shadow:0 30px 60px -44px rgba(27,37,49,.5)}
+  .view[hidden]{display:none}
+  .q{margin:0 0 6px;font-family:var(--f-head);font-weight:800;font-size:clamp(21px,2.6vw,26px);line-height:1.2;letter-spacing:-.015em}
+  .hint{margin:0 0 18px;font-size:15px;line-height:1.5;color:var(--concrete)}
+  label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700;margin-bottom:16px}
+  label.f small{font-weight:400;font-size:14px;color:var(--concrete)}
+  input[type=text],input[type=date],input[type=url],input[type=password],textarea{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid var(--concrete-line);border-radius:4px;background:#fff;color:var(--ink);min-height:50px;-webkit-appearance:none;appearance:none}
+  textarea{min-height:110px;resize:vertical}
+  input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--brand-soft);outline-offset:2px}
+  .bad{border-color:var(--brand) !important;background:var(--brand-tint) !important}
+  .big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+  .bigbtn{font:inherit;text-align:left;cursor:pointer;background:#fff;color:var(--ink);border:1.5px solid var(--concrete-line);border-top:4px solid var(--brand);border-radius:6px;padding:18px 18px 16px;min-height:96px;display:flex;flex-direction:column;gap:4px}
+  .bigbtn b{font-family:var(--f-head);font-weight:800;font-size:21px;line-height:1.2}
+  .bigbtn span{font-size:14.5px;line-height:1.45;color:var(--concrete)}
+  .bigbtn:hover{border-color:var(--brand)}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+  .opt{font:inherit;font-size:17px;font-weight:700;text-align:left;cursor:pointer;background:#fff;color:var(--ink);border:1.5px solid var(--concrete-line);border-radius:6px;padding:16px 18px;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .opt:hover{border-color:var(--brand)}
+  .opt::after{content:"\2192";color:var(--brand);font-weight:700}
+  .nav{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:22px}
+  .btn{font:inherit;font-weight:700;font-size:17px;padding:16px 28px;min-height:54px;border:0;border-radius:4px;cursor:pointer;background:var(--brand);color:#fff}
+  .btn:hover{background:var(--brand-deep)}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+  .back{font:inherit;font-size:15px;font-weight:700;background:none;border:0;color:var(--concrete);cursor:pointer;padding:12px 4px;min-height:48px}
+  .err{color:var(--brand-deep);font-size:15px;font-weight:700;min-height:22px;margin:12px 0 0}
+  .check{display:flex;align-items:flex-start;gap:12px;margin:4px 0 16px;font-size:16px;line-height:1.4;cursor:pointer;font-weight:700}
+  .check input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--brand)}
+  .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;border:1.5px dashed var(--concrete);border-radius:6px;padding:20px 14px;min-height:92px;cursor:pointer;background:var(--paper);font-weight:700;font-size:16px}
+  .drop small{font-weight:400;font-size:14px;color:var(--concrete)}
+  .drop input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin:10px 0 0}
+  .thumb{position:relative;aspect-ratio:1/1;border-radius:4px;overflow:hidden;background:var(--concrete-light);border:1px solid var(--concrete-line)}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb button{position:absolute;top:3px;right:3px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(20,38,74,.85);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+  .filelist{list-style:none;margin:10px 0 0;padding:0;font-size:15px}
+  .filelist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--concrete-light)}
+  .filelist button{font:inherit;font-size:14px;font-weight:700;background:none;border:0;color:var(--brand);cursor:pointer;min-height:40px}
+  .sending{margin:18px 0 0;padding:14px 16px;border-radius:6px;background:var(--paper);border:1px solid var(--concrete-line);font-size:15px;font-weight:700}
+  .sending .progress{height:8px;background:var(--concrete-light);border-radius:4px;overflow:hidden;margin-top:10px}
+  .sending .progress span{display:block;height:100%;width:0;background:var(--brand);transition:width .25s}
+  .group{border-top:1px solid var(--concrete-line);margin-top:6px;padding-top:18px}
+  .done-mark{width:56px;height:56px;border-radius:50%;background:var(--brand);display:grid;place-items:center;margin-bottom:14px}
+  .done-mark span{width:14px;height:26px;border:solid #fff;border-width:0 4px 4px 0;transform:translateY(-3px) rotate(45deg)}
+  footer{background:var(--dark);color:#A9A49C;font-size:13px;padding:18px clamp(16px,4vw,32px);text-align:center}
+  footer a{color:#D9D5CE}
+</style>
+</head>
+<body>
+<header><div class="bar"><img src="/assets/usarem-logo-color.png" alt="USA-REM"><div class="who" id="who"></div></div></header>
+
+<main>
+  <!-- Access code -->
+  <section class="view" id="v-code">
+    <div class="eyebrow">Private page</div>
+    <h1>Enter your access code.</h1>
+    <p class="lede">This page is for our clients. Your code came with your welcome email.</p>
+    <div class="card">
+      <form id="codeform" novalidate>
+        <label class="f">Access code
+          <input type="password" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text">
+        </label>
+        <div class="nav"><button class="btn" type="submit" id="codebtn">Continue</button></div>
+        <p class="err" id="codeerr" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Home: two buttons -->
+  <section class="view" id="v-home" hidden>
+    <div class="eyebrow" id="homeeyebrow">Welcome</div>
+    <h1>What would you like to do?</h1>
+    <p class="lede">Send us what's happening and we'll turn it into your posts.</p>
+    <div class="big">
+      <button class="bigbtn" type="button" data-go="post"><b>Share a post</b><span>Something happened or is coming up. Send the details and photos.</span></button>
+      <button class="bigbtn" type="button" data-go="info"><b>Update our info</b><span>Your team list, active projects, and who gets the Monday preview.</span></button>
+    </div>
+  </section>
+
+  <!-- Share a post, step 1 -->
+  <section class="view" id="v-cat" hidden>
+    <div class="eyebrow">Share a post</div>
+    <h1>What are you sharing?</h1>
+    <div class="big" id="cats"></div>
+    <div class="nav"><button class="back" type="button" data-go="home">← Back</button></div>
+  </section>
+
+  <!-- Share a post, step 2: options -->
+  <section class="view" id="v-opt" hidden>
+    <div class="eyebrow" id="opteyebrow"></div>
+    <h1>Which one fits best?</h1>
+    <div class="two" id="opts"></div>
+    <div class="nav"><button class="back" type="button" data-go="cat">← Back</button></div>
+  </section>
+
+  <!-- Share a post, details -->
+  <section class="view" id="v-form" hidden>
+    <div class="eyebrow" id="formeyebrow"></div>
+    <h1 id="formtitle"></h1>
+    <div class="card">
+      <form id="postform" novalidate>
+        <div id="fields"></div>
+        <div class="group">
+          <label class="f" id="photolabel">Photos
+            <small id="photohint">Add as many as you like.</small>
+            <span class="drop" id="photodrop"><span>Tap to add photos</span><small>From your camera or photo library</small>
+              <input type="file" id="photos" accept="image/*" multiple></span>
+          </label>
+          <div class="thumbs" id="thumbs"></div>
+          <label class="f" style="margin-top:16px">Video link <small>Optional. Paste a share link. We don't upload videos here.</small>
+            <input type="url" id="video" inputmode="url" placeholder="https://"></label>
+          <label class="f">Your name
+            <input type="text" id="yourname" autocomplete="name"></label>
+          <label class="f">Anything else to add <small>Optional</small>
+            <textarea id="extra" style="min-height:80px"></textarea></label>
+        </div>
+        <div class="sending" id="postsending" hidden><span id="postsendtext">Sending</span><div class="progress"><span id="postbar"></span></div></div>
+        <div class="nav"><button class="btn" type="submit" id="postbtn">Send it</button><button class="back" type="button" data-go="opt" id="postback">← Back</button></div>
+        <p class="err" id="posterr" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Update our info -->
+  <section class="view" id="v-info" hidden>
+    <div class="eyebrow">Update our info</div>
+    <h1 id="infotitle">Tell us what changed.</h1>
+    <p class="lede" id="infolede">Fill in only what changed and skip the rest.</p>
+    <div class="card">
+      <form id="infoform" novalidate>
+        <label class="f"><span id="l-emp">Employee list with start dates</span>
+          <small>Any format: a spreadsheet, a PDF, or a photo of a list.</small>
+          <span class="drop"><span>Tap to add a file</span><small>Up to 4 MB each</small>
+            <input type="file" id="empfile" multiple></span>
+        </label>
+        <ul class="filelist" id="empfiles"></ul>
+        <label class="f" style="margin-top:16px"><span id="l-proj">Active projects</span>
+          <small>Name and city, one per line.</small>
+          <textarea id="i-projects"></textarea></label>
+        <label class="f"><span id="l-prev">Who gets the Monday preview</span>
+          <small>Names and emails.</small>
+          <textarea id="i-preview" style="min-height:80px"></textarea></label>
+        <div class="group">
+          <label class="f">Roles you're always hiring for <small>Optional</small>
+            <textarea id="i-roles" style="min-height:70px"></textarea></label>
+          <label class="f">Milestones or events coming up this year <small>Optional</small>
+            <textarea id="i-milestones" style="min-height:70px"></textarea></label>
+          <label class="f">Anything not on your website <small>Optional. Testimonials, finished project photos, anything we should know.</small>
+            <textarea id="i-other" style="min-height:70px"></textarea></label>
+          <label class="f">Photos or files to go with it <small>Optional</small>
+            <span class="drop"><span>Tap to add photos or files</span><small>Up to 4 MB each</small>
+              <input type="file" id="infofiles" multiple></span>
+          </label>
+          <ul class="filelist" id="infofilelist"></ul>
+          <label class="f" style="margin-top:16px">Your name
+            <input type="text" id="i-name" autocomplete="name"></label>
+        </div>
+        <div class="sending" id="infosending" hidden><span id="infosendtext">Sending</span><div class="progress"><span id="infobar"></span></div></div>
+        <div class="nav"><button class="btn" type="submit" id="infobtn">Send it</button><button class="back" type="button" data-go="home" id="infoback">← Back</button></div>
+        <p class="err" id="infoerr" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Done -->
+  <section class="view" id="v-done" hidden>
+    <div class="card">
+      <div class="done-mark" aria-hidden="true"><span></span></div>
+      <p class="q" id="donetitle">Got it.</p>
+      <p class="hint" id="donetext" style="font-size:17px;color:#45423E"></p>
+      <div class="nav"><button class="btn" type="button" data-go="post">Share another</button><button class="back" type="button" data-go="home">Back to start</button></div>
+    </div>
+  </section>
+</main>
+
+<footer>© USA-REM · TX Real Estate Marketing LLC · <a href="/privacy-policy">Privacy Policy and Terms of Use</a></footer>
+
+<script>
+(function(){
+  'use strict';
+  var API='/api/social';
+  var MAX_SIDE=2000, JPEG_Q=0.82, MAX_FILE=4*1024*1024;
+
+  // ---------- What each button asks ----------
+  // t: text, a: textarea, d: date, c: checkbox. opt: optional.
+  var CATS=[
+    {id:'projects',name:'Projects',sub:'job site progress, new jobs, finished jobs, safety',opts:[
+      {id:'progress',name:'Progress update',photos:true,extra:[['project','Project name','t'],['partners','Trade partners to thank','t',{opt:1}]]},
+      {id:'new-project',name:'New project',extra:[['project','Project name','t'],['owner','Owner','t'],['building','What\'s being built','t']]},
+      {id:'finished',name:'Finished project',photos:true,extra:[['project','Project name','t'],['facts','Key facts','a',{hint:'Size, schedule, anything worth bragging about.'}],['thanks','Who to thank','t']]},
+      {id:'safety',name:'Safety',site:true,extra:[['topic','Topic','t'],['led','Who led it','t']]}
+    ]},
+    {id:'people',name:'People',sub:'anniversaries, new hires, spotlights, open roles',opts:[
+      {id:'anniversary',name:'Anniversary',site:true,extra:[['person','Name','t'],['years','Years with the company','t']]},
+      {id:'new-hire',name:'New hire or promotion',site:true,extra:[['person','Name','t'],['role','Role','t'],['office','Office','t']]},
+      {id:'spotlight',name:'Employee spotlight',site:true,extra:[['person','Name','t'],['role','Role','t']]},
+      {id:'hiring',name:'We\'re hiring',nowhere:true,extra:[['job','Job title','t'],['office','Office','t'],['apply','How to apply','t'],['closes','Closing date','d']]}
+    ]},
+    {id:'events',name:'Events',sub:'groundbreakings, ribbon cuttings, company and community events',opts:[
+      {id:'groundbreaking',name:'Groundbreaking',extra:[['project','Project name','t'],['involved','Who\'s involved','t']]},
+      {id:'ribbon-cutting',name:'Ribbon cutting or grand opening',extra:[['project','Project name','t'],['involved','Who\'s involved','t']]},
+      {id:'company-event',name:'Company event',site:true,extra:[['event','Event name','t']]},
+      {id:'community',name:'Community event or sponsorship',site:true,extra:[['event','Event name','t'],['org','The organization','t']]}
+    ]},
+    {id:'wins',name:'Wins',sub:'awards, testimonials, company milestones',opts:[
+      {id:'award',name:'Award or recognition',site:true,extra:[['award','Award name','t'],['giver','Who gave it','t'],['for','The project or person it\'s for','t']]},
+      {id:'testimonial',name:'Testimonial',nowhere:true,extra:[['quote','The quote','a'],['source','Their name, title, and company','t'],['project','The project','t'],['okay','Okay to post','c']]},
+      {id:'milestone',name:'Company milestone',site:true,extra:[['milestone','The milestone','t']]}
+    ]}
+  ];
+
+  // ---------- Helpers ----------
+  function $(id){return document.getElementById(id)}
+  function el(tag,attrs,kids){var e=document.createElement(tag);for(var k in attrs||{}){if(k==='text')e.textContent=attrs[k];else e.setAttribute(k,attrs[k])}(kids||[]).forEach(function(c){e.appendChild(c)});return e}
+  function show(id){[].forEach.call(document.querySelectorAll('.view'),function(v){v.hidden=v.id!==('v-'+id)});window.scrollTo(0,0)}
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+  function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+
+  var slug=(new URLSearchParams(location.search).get('c')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,60);
+  var state={code:'',name:'',setup:true,cat:null,opt:null,photos:[],emp:[],files:[]};
+
+  function call(body,tries){
+    tries=tries||1;
+    body.client=slug;body.code=state.code;
+    return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().catch(function(){return {ok:false,error:'server'}}).then(function(j){j.status=r.status;return j})})
+      .catch(function(){return {ok:false,error:'network'}})
+      .then(function(j){
+        if(!j.ok&&tries<3&&(j.error==='network'||j.error==='server'||j.status>=500))return sleep(1200*tries).then(function(){return call(body,tries+1)});
+        return j;
+      });
+  }
+  function msg(j){
+    if(j.error==='network')return 'We lost the connection. Check your signal and tap Send it again. Nothing you typed is lost.';
+    if(j.error==='code')return 'That code didn\'t work. Check it and try again.';
+    if(j.error==='locked')return 'Too many tries. Wait 15 minutes, then try again.';
+    if(j.error==='not_configured')return 'This page isn\'t switched on yet. Please let us know at info@usa-rem.com.';
+    if(j.error==='too_big')return 'One file is too large to send. Remove it and try again.';
+    return 'Something went wrong on our end. Tap Send it again, or email info@usa-rem.com.';
+  }
+
+  // ---------- Access code ----------
+  function enter(j){
+    state.name=j.name||'';state.setup=!!j.setup;
+    $('who').textContent=state.name;
+    $('homeeyebrow').textContent=state.name||'Welcome';
+    show('home');
+  }
+  function tryCode(code,quiet){
+    state.code=code;
+    $('codebtn').disabled=true;
+    return call({action:'check'}).then(function(j){
+      $('codebtn').disabled=false;
+      if(j.ok){store('rem-share-'+slug,code);enter(j)}
+      else{state.code='';store('rem-share-'+slug,null);show('code');if(!quiet)$('codeerr').textContent=msg(j)}
+    });
+  }
+  $('codeform').addEventListener('submit',function(e){
+    e.preventDefault();$('codeerr').textContent='';
+    var c=$('code').value.trim();
+    if(!slug){$('codeerr').textContent='This link is missing your company. Use the link from your welcome email.';return}
+    if(!c){$('codeerr').textContent='Enter your access code.';return}
+    tryCode(c);
+  });
+
+  // ---------- Navigation ----------
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-go]');if(!b)return;
+    var go=b.getAttribute('data-go');
+    if(go==='post'){go='cat'}
+    if(go==='info'){prepInfo()}
+    show(go);
+  });
+
+  CATS.forEach(function(c){
+    var b=el('button',{class:'bigbtn',type:'button'},[el('b',{text:c.name}),el('span',{text:'('+c.sub+')'})]);
+    b.addEventListener('click',function(){
+      state.cat=c;$('opteyebrow').textContent='Share a post · '+c.name;
+      var box=$('opts');box.textContent='';
+      c.opts.forEach(function(o){var ob=el('button',{class:'opt',type:'button',text:o.name});ob.addEventListener('click',function(){openForm(o)});box.appendChild(ob)});
+      show('opt');
+    });
+    $('cats').appendChild(b);
+  });
+
+  // ---------- Share a post ----------
+  function field(key,label,type,o){
+    o=o||{};
+    if(type==='c'){
+      var cb=el('input',{type:'checkbox',id:'x-'+key});
+      return el('label',{class:'check'},[cb,el('span',{text:label})]);
+    }
+    var input=type==='a'?el('textarea',{id:'x-'+key}):el('input',{type:type==='d'?'date':'text',id:'x-'+key});
+    if(!o.opt)input.setAttribute('data-req','1');
+    var kids=[document.createTextNode(label+' ')];
+    if(o.opt)kids.push(el('small',{text:'Optional'}));
+    if(o.hint)kids.push(el('small',{text:o.hint}));
+    kids.push(input);
+    return el('label',{class:'f'},kids);
+  }
+  function openForm(o){
+    state.opt=o;state.photos=[];renderThumbs();
+    $('formeyebrow').textContent=state.cat.name;
+    $('formtitle').textContent=o.name;
+    var box=$('fields');box.textContent='';
+    box.appendChild(field('about','Tell us about it','a',{hint:'A sentence or two.'}));
+    if(!o.nowhere){
+      box.appendChild(field('city','Where? City','t'));
+      if(o.site)box.appendChild(field('site','Project or site name','t',{opt:1}));
+      box.appendChild(field('when','When?','d',{hint:'The date it happened or will happen.'}));
+    }
+    o.extra.forEach(function(x){box.appendChild(field(x[0],x[1],x[2],x[3]))});
+    $('photohint').textContent=o.photos?'Add at least one. More is better.':'Optional, but posts with photos do best.';
+    $('video').value='';$('extra').value='';$('posterr').textContent='';
+    $('yourname').value=store('rem-share-name')||'';
+    $('postsending').hidden=true;$('postbtn').disabled=false;
+    show('form');
+  }
+
+  function compress(file){
+    return new Promise(function(resolve){
+      if(!/^image\//.test(file.type)&&!/\.(heic|heif|jpe?g|png|webp)$/i.test(file.name)){resolve(null);return}
+      var url=URL.createObjectURL(file),img=new Image();
+      img.onload=function(){
+        var w=img.naturalWidth,h=img.naturalHeight,s=Math.min(1,MAX_SIDE/Math.max(w,h));
+        var c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function(b){resolve(b||null)},'image/jpeg',JPEG_Q);
+      };
+      img.onerror=function(){URL.revokeObjectURL(url);resolve(null)};
+      img.src=url;
+    });
+  }
+  function renderThumbs(){
+    var box=$('thumbs');box.textContent='';
+    state.photos.forEach(function(p,i){
+      var x=el('button',{type:'button','aria-label':'Remove photo '+(i+1),text:'×'});
+      x.addEventListener('click',function(){URL.revokeObjectURL(p.preview);state.photos.splice(i,1);renderThumbs()});
+      box.appendChild(el('div',{class:'thumb'},[el('img',{src:p.preview,alt:'Photo '+(i+1)}),x]));
+    });
+  }
+  $('photos').addEventListener('change',function(){
+    var list=[].slice.call(this.files);this.value='';
+    $('posterr').textContent='';
+    var chain=Promise.resolve();
+    list.forEach(function(f){
+      chain=chain.then(function(){return compress(f)}).then(function(b){
+        var blob=b||f;
+        if(blob.size>MAX_FILE){$('posterr').textContent='"'+f.name+'" is too large to send. Try a different photo.';return}
+        var base=(f.name||'photo').replace(/\.[^.]+$/,'');
+        state.photos.push({blob:blob,name:b?base+'.jpg':f.name,type:b?'image/jpeg':(f.type||'application/octet-stream'),preview:URL.createObjectURL(blob)});
+        renderThumbs();
+      });
+    });
+  });
+
+  function b64(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1])};r.onerror=rej;r.readAsDataURL(blob)})}
+
+  function sendAll(kind,meta,answers,files,ui){
+    ui.box.hidden=false;ui.btn.disabled=true;ui.err.textContent='';
+    var total=files.length+2,done=0;
+    function tick(t){done++;ui.bar.style.width=Math.round(done/total*100)+'%';ui.text.textContent=t}
+    ui.text.textContent='Sending your details';ui.bar.style.width='4%';
+    return call({action:'start',form:kind,meta:meta,answers:answers,files:files.length}).then(function(j){
+      if(!j.ok)throw j;
+      var sid=j.sid,chain=Promise.resolve();
+      tick(files.length?'Sending file 1 of '+files.length:'Finishing up');
+      files.forEach(function(f,i){
+        chain=chain.then(function(){return b64(f.blob)}).then(function(data){
+          return call({action:'file',sid:sid,index:i+1,name:f.name,type:f.type,data:data});
+        }).then(function(r){
+          if(!r.ok)throw r;
+          tick(i+1<files.length?'Sending file '+(i+2)+' of '+files.length:'Finishing up');
+        });
+      });
+      return chain.then(function(){return call({action:'finish',sid:sid,files:files.length})});
+    }).then(function(j){
+      if(!j.ok)throw j;
+      ui.bar.style.width='100%';
+      return true;
+    }).catch(function(j){
+      ui.btn.disabled=false;ui.box.hidden=true;
+      ui.err.textContent=msg(j&&j.error?j:{error:'server'});
+      return false;
+    });
+  }
+
+  $('postform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var o=state.opt,answers=[],bad=null;
+    [].forEach.call($('fields').querySelectorAll('input,textarea'),function(i){
+      i.classList.remove('bad');
+      var label=i.closest('label').firstChild.textContent.trim()||i.closest('label').textContent.trim();
+      var v=i.type==='checkbox'?(i.checked?'Yes':'No'):i.value.trim();
+      if(i.getAttribute('data-req')&&!v){i.classList.add('bad');bad=bad||i}
+      if(v)answers.push([label,v]);
+    });
+    var name=$('yourname').value.trim();
+    $('yourname').classList.toggle('bad',!name);
+    if(!name)bad=bad||$('yourname');
+    var video=$('video').value.trim();
+    if(video&&!/^https?:\/\/\S+\.\S+/i.test(video)){$('video').classList.add('bad');bad=bad||$('video')}else $('video').classList.remove('bad');
+    if(bad){$('posterr').textContent='A few details are missing. They\'re marked above.';bad.focus();return}
+    if(o.photos&&!state.photos.length){$('posterr').textContent='Add at least one photo.';$('photodrop').scrollIntoView({block:'center'});return}
+    if(video)answers.push(['Video link',video]);
+    answers.push(['Your name',name]);
+    if($('extra').value.trim())answers.push(['Anything else',$('extra').value.trim()]);
+    store('rem-share-name',name);
+    var title=(($('x-project')||$('x-event')||$('x-person')||$('x-job')||$('x-award')||$('x-topic')||$('x-milestone')||$('x-source')||{}).value||'').trim();
+    sendAll('post',{button:state.cat.name,option:o.name,title:title,by:name},answers,state.photos,
+      {box:$('postsending'),btn:$('postbtn'),err:$('posterr'),bar:$('postbar'),text:$('postsendtext')}).then(function(ok){
+      if(!ok)return;
+      state.photos.forEach(function(p){URL.revokeObjectURL(p.preview)});state.photos=[];
+      $('donetitle').textContent='Got it.';
+      $('donetext').textContent='We\'ll have this in Monday\'s preview.';
+      show('done');
+    });
+  });
+
+  // ---------- Update our info ----------
+  function fileList(arr,listEl){
+    listEl.textContent='';
+    arr.forEach(function(f,i){
+      var x=el('button',{type:'button',text:'Remove'});
+      x.addEventListener('click',function(){arr.splice(i,1);fileList(arr,listEl)});
+      listEl.appendChild(el('li',{},[el('span',{text:f.name}),x]));
+    });
+  }
+  function pick(input,arr,listEl,errEl){
+    input.addEventListener('change',function(){
+      var list=[].slice.call(this.files);this.value='';errEl.textContent='';
+      var chain=Promise.resolve();
+      list.forEach(function(f){
+        chain=chain.then(function(){return compress(f)}).then(function(b){
+          var blob=b||f;
+          if(blob.size>MAX_FILE){errEl.textContent='"'+f.name+'" is over 4 MB. Send a smaller file, or email it to info@usa-rem.com.';return}
+          arr.push({blob:blob,name:b?f.name.replace(/\.[^.]+$/,'')+'.jpg':f.name,type:b?'image/jpeg':(f.type||'application/octet-stream')});
+          fileList(arr,listEl);
+        });
+      });
+    });
+  }
+  pick($('empfile'),state.emp,$('empfiles'),$('infoerr'));
+  pick($('infofiles'),state.files,$('infofilelist'),$('infoerr'));
+
+  function prepInfo(){
+    var first=!state.setup;
+    $('infotitle').textContent=first?'Let\'s get you set up.':'Tell us what changed.';
+    $('infolede').textContent=first?'We need the first three to get started. The rest is optional.':'Fill in only what changed and skip the rest.';
+    $('i-name').value=store('rem-share-name')||'';
+    $('infoerr').textContent='';$('infosending').hidden=true;$('infobtn').disabled=false;
+  }
+  $('infoform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var first=!state.setup,bad=null;
+    var v={projects:$('i-projects').value.trim(),preview:$('i-preview').value.trim(),roles:$('i-roles').value.trim(),milestones:$('i-milestones').value.trim(),other:$('i-other').value.trim(),name:$('i-name').value.trim()};
+    ['i-projects','i-preview','i-name'].forEach(function(id){$(id).classList.remove('bad')});
+    if(first){
+      if(!state.emp.length){$('infoerr').textContent='Add your employee list to get started.';$('empfile').closest('label').scrollIntoView({block:'center'});return}
+      if(!v.projects){$('i-projects').classList.add('bad');bad=bad||$('i-projects')}
+      if(!v.preview){$('i-preview').classList.add('bad');bad=bad||$('i-preview')}
+    }
+    if(!v.name){$('i-name').classList.add('bad');bad=bad||$('i-name')}
+    if(bad){$('infoerr').textContent='A few details are missing. They\'re marked above.';bad.focus();return}
+    var any=state.emp.length||state.files.length||v.projects||v.preview||v.roles||v.milestones||v.other;
+    if(!any){$('infoerr').textContent='Nothing to send yet. Fill in what changed.';return}
+    var answers=[];
+    if(state.emp.length)answers.push(['Employee list','See attached: '+state.emp.map(function(f){return f.name}).join(', ')]);
+    if(v.projects)answers.push(['Active projects',v.projects]);
+    if(v.preview)answers.push(['Monday preview goes to',v.preview]);
+    if(v.roles)answers.push(['Always hiring for',v.roles]);
+    if(v.milestones)answers.push(['Coming up this year',v.milestones]);
+    if(v.other)answers.push(['Not on the website',v.other]);
+    answers.push(['Your name',v.name]);
+    store('rem-share-name',v.name);
+    var files=state.emp.map(function(f){return {blob:f.blob,name:'Employee list - '+f.name,type:f.type}}).concat(state.files);
+    sendAll('info',{button:'Info',option:first?'Setup':'Update',title:'',by:v.name,setup:first},answers,files,
+      {box:$('infosending'),btn:$('infobtn'),err:$('infoerr'),bar:$('infobar'),text:$('infosendtext')}).then(function(ok){
+      if(!ok)return;
+      state.setup=true;state.emp.length=0;state.files.length=0;fileList(state.emp,$('empfiles'));fileList(state.files,$('infofilelist'));
+      ['i-projects','i-preview','i-roles','i-milestones','i-other'].forEach(function(id){$(id).value=''});
+      $('donetitle').textContent='Got it.';
+      $('donetext').textContent='Your info is updated on our end.';
+      show('done');
+    });
+  });
+
+  // ---------- Start ----------
+  var saved=slug&&store('rem-share-'+slug);
+  if(saved)tryCode(saved,true);else show('code');
+})();
+</script>
+</body>
+</html>
