@@ -226,6 +226,11 @@
       {id:'award',name:'Award or recognition',site:true,extra:[['award','Award name','t'],['giver','Who gave it','t'],['for','The project or person it\'s for','t']]},
       {id:'testimonial',name:'Testimonial',nowhere:true,extra:[['quote','The quote','a'],['source','Their name, title, and company','t'],['project','The project','t'],['okay','Okay to post','c']]},
       {id:'milestone',name:'Company milestone',site:true,extra:[['milestone','The milestone','t']]}
+    ]},
+    {id:'insights',name:'Insights',sub:'lessons from the field, market trends, tips for clients',opts:[
+      {id:'lesson',name:'Lesson from a project',nowhere:true,about:'What\'s the insight?',aboutHint:'A few sentences in your own words. We\'ll polish it.',extra:[['project','Project name','t',{opt:1}],['from','Who it\'s from: name and title','t']]},
+      {id:'market',name:'Market or industry insight',nowhere:true,about:'What\'s the insight?',aboutHint:'A few sentences in your own words. We\'ll polish it.',extra:[['topic','Topic','t'],['from','Who it\'s from: name and title','t'],['link','Link to an article or source','t',{opt:1}]]},
+      {id:'tip',name:'Tip or how-to',nowhere:true,about:'What\'s the tip?',aboutHint:'A few sentences in your own words. We\'ll polish it.',extra:[['topic','Topic','t'],['from','Who it\'s from: name and title','t']]}
     ]}
   ];
 
@@ -323,7 +328,7 @@
     $('formeyebrow').textContent=state.cat.name;
     $('formtitle').textContent=o.name;
     var box=$('fields');box.textContent='';
-    box.appendChild(field('about','Tell us about it','a',{hint:'A sentence or two.'}));
+    box.appendChild(field('about',o.about||'Tell us about it','a',{hint:o.aboutHint||'A sentence or two.'}));
     if(!o.nowhere){
       box.appendChild(field('city','Where? City','t'));
       if(o.site)box.appendChild(field('site','Project or site name','t',{opt:1}));
