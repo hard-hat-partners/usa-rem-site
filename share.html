@@ -204,11 +204,12 @@
   // ---------- What each button asks ----------
   // t: text, a: textarea, d: date, c: checkbox. opt: optional.
   var CATS=[
-    {id:'projects',name:'Projects',sub:'job site progress, new jobs, finished jobs, safety',opts:[
+    {id:'projects',name:'Projects',sub:'job site progress, new jobs, finished jobs, safety, equipment',opts:[
       {id:'progress',name:'Progress update',photos:true,extra:[['project','Project name','t'],['partners','Trade partners to thank','t',{opt:1}]]},
       {id:'new-project',name:'New project',extra:[['project','Project name','t'],['owner','Owner','t'],['building','What\'s being built','t']]},
       {id:'finished',name:'Finished project',photos:true,extra:[['project','Project name','t'],['facts','Key facts','a',{hint:'Size, schedule, anything worth bragging about.'}],['thanks','Who to thank','t']]},
-      {id:'safety',name:'Safety',site:true,extra:[['topic','Topic','t'],['led','Who led it','t']]}
+      {id:'safety',name:'Safety',site:true,extra:[['topic','Topic','t'],['led','Who led it','t']]},
+      {id:'equipment',name:'Equipment or fleet',photos:true,nowhere:true,aboutHint:'New to the fleet, a custom build, or a machine at work. A sentence or two.',extra:[['equipment','What is it?','t',{hint:'Make and model, or what it does.'}],['site','Where it\'s working','t',{opt:1}]]}
     ]},
     {id:'people',name:'People',sub:'anniversaries, new hires, spotlights, open roles',opts:[
       {id:'anniversary',name:'Anniversary',site:true,extra:[['person','Name','t'],['years','Years with the company','t']]},
@@ -432,7 +433,7 @@
     answers.push(['Your name',name]);
     if($('extra').value.trim())answers.push(['Anything else',$('extra').value.trim()]);
     store('rem-share-name',name);
-    var title=(($('x-project')||$('x-event')||$('x-person')||$('x-job')||$('x-award')||$('x-topic')||$('x-milestone')||$('x-source')||{}).value||'').trim();
+    var title=(($('x-project')||$('x-equipment')||$('x-event')||$('x-person')||$('x-job')||$('x-award')||$('x-topic')||$('x-milestone')||$('x-source')||{}).value||'').trim();
     sendAll('post',{button:state.cat.name,option:o.name,title:title,by:name},answers,state.photos,
       {box:$('postsending'),btn:$('postbtn'),err:$('posterr'),bar:$('postbar'),text:$('postsendtext')}).then(function(ok){
       if(!ok)return;
