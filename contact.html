@@ -100,7 +100,7 @@
     <div style="background:#fff;border:1px solid var(--concrete-line);border-radius:8px;padding:clamp(22px,2.8vw,34px);box-shadow:0 30px 60px -44px rgba(27,37,49,.5);display:flex;flex-direction:column">
       <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
         <p style="margin:0 0 18px;font-size:16px;line-height:1.55;color:#45423E;text-wrap:pretty">Prefer to write first? Send us a note below and we’ll reply within one business day.</p>
-        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit="{{ onSubmit }}" style="display:flex;flex-direction:column;gap:16px;flex:1;height:100%">
+        <form id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit="{{ onSubmit }}" style="scroll-margin-top:100px;display:flex;flex-direction:column;gap:16px;flex:1;height:100%">
           <input type="hidden" name="form-name" value="contact">
           <p hidden="hidden" style="display:none"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <input type="hidden" name="help-with" value="">
@@ -319,6 +319,17 @@
 
 </div>
 </x-dc>
+<script>
+(function(){var t;try{t=new URLSearchParams(location.search).get('topic');}catch(e){}
+var msgs={drone:"We'd like to plan a drone capture round. Number of properties: "};var m=msgs[t];if(!m)return;
+var filled=typeof WeakSet!=='undefined'?new WeakSet():null,typed=false,focused=false;
+document.addEventListener('input',function(e){if(e.target&&e.target.name==='message')typed=true;},true);
+function apply(){var f=document.getElementById('contact-form');if(!f)return;var ta=f.querySelector('textarea[name="message"]');if(!ta)return;
+if(!typed&&!ta.value&&!(filled&&filled.has(ta))){ta.value=m;if(filled)filled.add(ta);}
+if(!focused&&document.readyState==='complete'){focused=true;setTimeout(function(){var f2=document.getElementById('contact-form');if(!f2)return;f2.scrollIntoView({block:'start'});var n=f2.querySelector('input[name="name"]');if(n){try{n.focus({preventScroll:true});}catch(e){n.focus();}}},600);}}
+new MutationObserver(apply).observe(document.documentElement,{childList:true,subtree:true});
+if(document.readyState==='complete')apply();else window.addEventListener('load',apply);})();
+</script>
 <script type="text/x-dc" data-dc-script data-props="{&quot;typeset&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Open Sans + Bebas Neue (current)&quot;,&quot;Archivo + Barlow Condensed&quot;],&quot;default&quot;:&quot;Open Sans + Bebas Neue (current)&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brand&quot;}}">
 class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? Math.min(window.innerWidth, (window.screen && screen.width) || window.innerWidth) : 1280, menuOpen: false, sent: false, nx: 0, nxFade: 1, topics: { Websites: false, Systems: false, Both: false } };
