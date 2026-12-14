@@ -673,11 +673,12 @@ a:hover{color:var(--brand-deep);text-decoration:underline}
 </div>
 </x-dc>
 <script>
-(function(){var io,seen=[];function init(){var v=[].slice.call(document.querySelectorAll('video[data-drone-video]')).filter(function(el){return seen.indexOf(el)<0;});if(!v.length)return;seen=seen.concat(v);
+(function(){var io,seen=[];function init(){var v=[].slice.call(document.querySelectorAll('video[data-drone-video]')).filter(function(el){return seen.indexOf(el)<0;});if(!v.length)return;seen=seen.concat(v);v.forEach(prep);
 function load(el){var src=el.querySelector('source[data-src]');if(src){src.src=src.getAttribute('data-src');src.removeAttribute('data-src');el.load();}}
 var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(still||!('IntersectionObserver' in window)){v.forEach(function(el){load(el);el.controls=true;});return;}
 if(!io)io=new IntersectionObserver(function(es){es.forEach(function(e){var el=e.target;if(e.isIntersecting){load(el);var p=el.play();if(p&&p.catch)p.catch(function(){});}else{el.pause();}});},{rootMargin:'200px 0px'});v.forEach(function(el){io.observe(el);});}
+function prep(el){el.muted=true;el.defaultMuted=true;el.setAttribute('muted','');el.loop=true;el.playsInline=true;el.setAttribute('playsinline','');}
 if(document.readyState==='complete')init();else window.addEventListener('load',init);setTimeout(init,1500);new MutationObserver(function(){init();}).observe(document.documentElement,{childList:true,subtree:true});})();
 </script>
 <script type="text/x-dc" data-dc-script data-props="{&quot;typeset&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Open Sans + Bebas Neue (current)&quot;,&quot;Archivo + Barlow Condensed&quot;],&quot;default&quot;:&quot;Open Sans + Bebas Neue (current)&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brand&quot;},&quot;showPricing&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Pricing&quot;},&quot;showDraftNote&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Pricing&quot;},&quot;showPopular&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Pricing&quot;}}">
