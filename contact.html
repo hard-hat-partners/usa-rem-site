@@ -30,7 +30,7 @@
 <body>
 <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden="hidden" style="display:none" aria-hidden="true">
 <input type="hidden" name="form-name" value="contact"><input name="bot-field"><input name="name"><input name="company"><input type="email" name="email"><input type="tel" name="phone">
-<select name="help-with"><option value="Websites">Websites</option><option value="Systems">Systems</option><option value="Both">Both</option></select><textarea name="message"></textarea>
+<select name="help-with"><option value="Websites">Websites</option><option value="Systems">Systems</option><option value="Both">Both</option><option value="Drone capture">Drone capture</option></select><textarea name="message"></textarea>
 </form>
 
 <x-dc>
@@ -113,16 +113,13 @@
           <fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
             <legend style="float:left;width:100%;padding:0;font-size:14px;font-weight:700;margin-bottom:8px">What can we help with?</legend>
             <div style="display:flex;flex-wrap:wrap;gap:8px">
-              
-                <button type="button" onClick="{{ topics.0.toggle }}" aria-pressed="{{ false }}" style="font:inherit;font-size:15px;font-weight:600;padding:10px 16px;min-height:44px;border-radius:4px;cursor:pointer;border:1.5px solid var(--concrete-line);background:#fff;color:var(--ink)">Websites</button>
-              
-                <button type="button" onClick="{{ topics.1.toggle }}" aria-pressed="{{ false }}" style="font:inherit;font-size:15px;font-weight:600;padding:10px 16px;min-height:44px;border-radius:4px;cursor:pointer;border:1.5px solid var(--concrete-line);background:#fff;color:var(--ink)">Systems</button>
-              
-                <button type="button" onClick="{{ topics.2.toggle }}" aria-pressed="{{ false }}" style="font:inherit;font-size:15px;font-weight:600;padding:10px 16px;min-height:44px;border-radius:4px;cursor:pointer;border:1.5px solid var(--concrete-line);background:#fff;color:var(--ink)">Both</button>
-              
+                <button type="button" onClick="{{ topics.0.toggle }}" aria-pressed="{{ topics.0.on }}" style="font:inherit;font-size:15px;font-weight:600;padding:10px 16px;min-height:44px;border-radius:4px;cursor:pointer;border:1.5px solid {{ topics.0.border }};background:{{ topics.0.bg }};color:{{ topics.0.fg }}">Websites</button>
+                <button type="button" onClick="{{ topics.1.toggle }}" aria-pressed="{{ topics.1.on }}" style="font:inherit;font-size:15px;font-weight:600;padding:10px 16px;min-height:44px;border-radius:4px;cursor:pointer;border:1.5px solid {{ topics.1.border }};background:{{ topics.1.bg }};color:{{ topics.1.fg }}">Systems</button>
+                <button type="button" onClick="{{ topics.2.toggle }}" aria-pressed="{{ topics.2.on }}" style="font:inherit;font-size:15px;font-weight:600;padding:10px 16px;min-height:44px;border-radius:4px;cursor:pointer;border:1.5px solid {{ topics.2.border }};background:{{ topics.2.bg }};color:{{ topics.2.fg }}">Both</button>
+                <button type="button" onClick="{{ topics.3.toggle }}" aria-pressed="{{ topics.3.on }}" style="font:inherit;font-size:15px;font-weight:600;padding:10px 16px;min-height:44px;border-radius:4px;cursor:pointer;border:1.5px solid {{ topics.3.border }};background:{{ topics.3.bg }};color:{{ topics.3.fg }}">Drone capture</button>
             </div>
           </fieldset>
-          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;flex:1">Tell us about your company<textarea name="message" rows="3" style="flex:1;min-height:96px;width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--concrete-line);border-radius:4px;background:#fff;color:var(--ink);resize:vertical"></textarea></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;flex:1">{{ msgLabel }}<textarea name="message" rows="3" style="flex:1;min-height:96px;width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--concrete-line);border-radius:4px;background:#fff;color:var(--ink);resize:vertical"></textarea></label>
           <button type="submit" style="align-self:flex-start;font:inherit;background:var(--brand);color:#fff;font-weight:700;font-size:16px;padding:15px 28px;border:0;border-radius:4px;cursor:pointer" style-hover="background:var(--brand-deep)">Send your note</button>
         </form>
       </sc-if>
@@ -332,7 +329,7 @@ if(document.readyState==='complete')apply();else window.addEventListener('load',
 </script>
 <script type="text/x-dc" data-dc-script data-props="{&quot;typeset&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Open Sans + Bebas Neue (current)&quot;,&quot;Archivo + Barlow Condensed&quot;],&quot;default&quot;:&quot;Open Sans + Bebas Neue (current)&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brand&quot;}}">
 class Component extends DCLogic {
-  state = { w: typeof window !== 'undefined' ? Math.min(window.innerWidth, (window.screen && screen.width) || window.innerWidth) : 1280, menuOpen: false, sent: false, nx: 0, nxFade: 1, topics: { Websites: false, Systems: false, Both: false } };
+  state = { w: typeof window !== 'undefined' ? Math.min(window.innerWidth, (window.screen && screen.width) || window.innerWidth) : 1280, menuOpen: false, sent: false, nx: 0, nxFade: 1, topics: { Websites: false, Systems: false, Both: false, 'Drone capture': (function(){ try { return new URLSearchParams(location.search).get('topic') === 'drone'; } catch (e) { return false; } })() } };
   goNx(i, manual) { if (manual) this.nxHold = true; this.setState({ nxFade: 0 }); clearTimeout(this.nxF); this.nxF = setTimeout(() => this.setState({ nx: (i + 4) % 4, nxFade: 1 }), 260); }
   componentDidMount() {
     if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) this.nxT = setInterval(() => { if (!this.nxPaused && !this.nxHold) this.goNx(this.state.nx + 1); }, 4500);
@@ -370,6 +367,7 @@ class Component extends DCLogic {
       toTop: (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); },
       bookingUrl: (window.BRAND && window.BRAND.bookingUrl) || '#',
       sent: this.state.sent, notSent: !this.state.sent,
+      msgLabel: this.state.topics['Drone capture'] ? 'Tell us about your properties' : 'Tell us about your company',
       helpWith: Object.keys(this.state.topics).filter(k => this.state.topics[k]).join(', '),
       onSubmit: (e) => { e.preventDefault(); const f = e.target; const d = new FormData(f); d.set('form-name', 'contact'); d.set('help-with', Object.keys(this.state.topics).filter(k => this.state.topics[k]).join(', ')); fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(d).toString() }).then(r => { if (!r.ok) throw new Error(r.status); this.setState({ sent: true }); }).catch(() => { f.submit(); }); },
       topics: Object.keys(this.state.topics).map(k => { const on = this.state.topics[k]; return { label:k, on, bg: on ? 'var(--brand)' : '#fff', fg: on ? '#fff' : 'var(--ink)', border: on ? 'var(--brand)' : 'var(--concrete-line)', toggle: () => this.setState(s => ({ topics: { ...s.topics, [k]: !s.topics[k] } })) }; }),
