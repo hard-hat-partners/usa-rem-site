@@ -11,6 +11,7 @@ Contact: 214.207.6956, info@usa-rem.com. Book a call: https://meetings-na2.hubsp
 ## Services
 
 - [Websites](https://usa-rem.com/websites): custom websites for contractors, engineers, and suppliers, with copywriting included and full ownership
+- [Drone media capture](https://usa-rem.com/websites#drone): aerial photos and a highlight video of finished projects, added to the client's website portfolio. $1,099 per property, minimum 3 properties per round, Texas only, FAA-certified and insured pilot on every property
 - [Systems](https://usa-rem.com/systems): ordering portals, dispatch, inventory, project management setup, and automations
 - [AI Integration](https://usa-rem.com/systems#ai-integration): Claude connected to a construction company's email, files, scheduling, project, and accounting tools, one department at a time, with every account in the company's name and an optional monthly care plan
 - [Email, Domains, and Business Tools](https://usa-rem.com/systems#email): migrations between Google Workspace and Microsoft 365 in either direction, domain and DNS moves, two-factor login, SPF and DKIM, and accounts owned in the company's name
